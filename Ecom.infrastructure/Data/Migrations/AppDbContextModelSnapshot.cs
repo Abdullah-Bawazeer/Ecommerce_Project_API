@@ -71,6 +71,20 @@ namespace Ecom.infrastructure.Data.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("Photos");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 3,
+                            ImageName = "HP",
+                            ProductId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ImageName = "LENOVA",
+                            ProductId = 1
+                        });
                 });
 
             modelBuilder.Entity("Ecom.Core.Entites.product.Product", b =>
@@ -92,7 +106,10 @@ namespace Ecom.infrastructure.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("Price")
+                    b.Property<decimal>("NewPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("OldPrice")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
@@ -108,35 +125,29 @@ namespace Ecom.infrastructure.Data.Migrations
                             CategoryId = 1,
                             Description = "seed data 1",
                             Name = "product1",
-                            Price = 200m
+                            NewPrice = 200m,
+                            OldPrice = 0m
                         });
                 });
 
             modelBuilder.Entity("Ecom.Core.Entites.product.Photo", b =>
                 {
-                    b.HasOne("Ecom.Core.Entites.product.Product", "Product")
+                    b.HasOne("Ecom.Core.Entites.product.Product", null)
                         .WithMany("Photos")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("Ecom.Core.Entites.product.Product", b =>
                 {
                     b.HasOne("Ecom.Core.Entites.product.Category", "Category")
-                        .WithMany("Products")
+                        .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Category");
-                });
-
-            modelBuilder.Entity("Ecom.Core.Entites.product.Category", b =>
-                {
-                    b.Navigation("Products");
                 });
 
             modelBuilder.Entity("Ecom.Core.Entites.product.Product", b =>

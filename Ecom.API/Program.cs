@@ -1,4 +1,7 @@
 using Ecom.infrastructure;
+using AutoMapper;
+using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
 
 namespace Ecom.API
 {
@@ -15,6 +18,7 @@ namespace Ecom.API
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
             builder.Services.InfrastructureConfiguration(builder.Configuration);
+            builder.Services.AddAutoMapper(assemblies: AppDomain.CurrentDomain.GetAssemblies());
 
             var app = builder.Build();
 
