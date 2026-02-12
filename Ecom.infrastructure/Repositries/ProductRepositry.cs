@@ -44,6 +44,8 @@ namespace Ecom.infrastructure.Repositries
 
         }
 
+      
+
         public async Task<bool> UpdateAsync(UpdateProductDTO UpdateproductDTO)
         {
             if (UpdateproductDTO is null)
@@ -71,6 +73,17 @@ namespace Ecom.infrastructure.Repositries
             return true;
         }
 
+        public async Task<bool> DeleteAsync(Product product)
+        {
+            var photo = await _context.Photos.Where(x=>x.ProductId == product.Id).ToListAsync();
+            foreach (var item in photo)
+            {
+                _imageMangementService.DeleteImageAsync(item.ImageName);
+            }
+            _context.Products.Remove(product);
+            await _context.SaveChangesAsync();  
+            return true;
+        }
 
     }
 }

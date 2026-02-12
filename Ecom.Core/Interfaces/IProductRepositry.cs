@@ -13,5 +13,6 @@ namespace Ecom.Core.Interfaces
         // FOR FETUTRE 
         Task<bool> AddAsync(AddProductDTO productDTO);
         Task<bool> UpdateAsync(UpdateProductDTO UpdateproductDTO);
+        Task<bool> DeleteAsync(Product product);
     }
 }

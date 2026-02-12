@@ -2,6 +2,7 @@ using Ecom.infrastructure;
 using AutoMapper;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
+using Ecom.API.Middleware;
 
 namespace Ecom.API
 {
@@ -12,7 +13,7 @@ namespace Ecom.API
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-
+            builder.Services.AddMemoryCache();
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
@@ -29,6 +30,8 @@ namespace Ecom.API
                 app.UseSwaggerUI();
             }
 
+            app.UseMiddleware<ExceptionMiddleware>();
+            app.UseStatusCodePagesWithReExecute("errors/{0}");
             app.UseHttpsRedirection();
 
             app.UseAuthorization();

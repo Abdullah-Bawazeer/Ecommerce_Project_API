@@ -18,6 +18,7 @@
                 200=>"done",
                 400=>"Bad Request",
                 401=>"UnAuthorized",
+                404=>"Not Found resouces",
                 500=>"Server Error",
                 _=> null!,
             };
